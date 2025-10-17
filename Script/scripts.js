@@ -248,3 +248,21 @@
             }
         });
     
+
+/* ===== PRELOADER SCRIPT ===== */
+window.addEventListener('load', function() {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        setTimeout(function() {
+            preloader.classList.add('hidden');
+        }, 800);
+    }
+});
+
+// Fallback: Ocultar preloader después de 3 segundos si hay un problema
+setTimeout(function() {
+    const preloader = document.getElementById('preloader');
+    if (preloader && !preloader.classList.contains('hidden')) {
+        preloader.classList.add('hidden');
+    }
+}, 3000);
