@@ -1,0 +1,243 @@
+/* ===== MENU PAGE STYLES ===== */
+
+/* Categoría de menú - Tabs */
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+}
+
+.menu-category-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+}
+
+.menu-category-btn i {
+    font-size: 2.5rem;
+    transition: all 0.3s ease;
+}
+
+.menu-category-btn span {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.menu-category-btn:hover i,
+.menu-category-btn.active i {
+    color: #E53935;
+    transform: scale(1.1);
+}
+
+.menu-category-btn:hover span,
+.menu-category-btn.active span {
+    color: #E53935;
+}
+
+.menu-category-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #E53935;
+    border-radius: 2px;
+}
+
+/* Sección de categoría */
+.menu-category-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.menu-category-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Encabezado de categoría */
+.category-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.category-header::before,
+.category-header::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background-color: #E53935;
+}
+
+.category-header-icon {
+    font-size: 2rem;
+    color: #E53935;
+}
+
+.category-header h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+/* Info de tamaño */
+.size-info {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    color: #6b7280;
+}
+
+/* Grid de productos */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Tarjeta de producto */
+.menu-card {
+    background: white;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.menu-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.menu-card-content {
+    padding: 1.5rem;
+}
+
+.menu-card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.menu-card-description {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.menu-card-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-card-price-values {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.menu-card-price-values .small-price {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* Badge para indicadores especiales */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: #fef3c7;
+    color: #92400e;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-categories {
+        gap: 1rem;
+    }
+
+    .menu-category-btn i {
+        font-size: 2rem;
+    }
+
+    .menu-category-btn span {
+        font-size: 0.875rem;
+    }
+
+    .category-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .menu-card-image {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-categories {
+        gap: 0.75rem;
+    }
+
+    .menu-category-btn i {
+        font-size: 1.75rem;
+    }
+
+    .menu-category-btn span {
+        font-size: 0.75rem;
+    }
+
+    .category-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .category-header::before,
+    .category-header::after {
+        display: none;
+    }
+}

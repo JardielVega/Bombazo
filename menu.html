@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - El Bombazo - Cuban Food | Auténtico Sabor Cubano en Las Vegas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logos y Banners/logo.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#E53935',
+                        'brand-yellow': '#FFC107',
+                        'brand-blue': '#1976D2'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts - Poppins e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="Styles/styles.css">
+    <link rel="stylesheet" href="Styles/menu.css">
+</head>
+<body class="bg-gray-50">
+    
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo a la izquierda -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <img src="Logos y Banners/banne2.png" alt="El Bombazo Logo" class="h-20 w-auto hover:opacity-80 smooth-transition">
+                </div>
+                
+                <!-- Menú a la derecha -->
+                <div class="hidden md:flex gap-8 items-center">
+                    <a href="index.html#sobre-nosotros" class="text-gray-700 font-medium smooth-transition hover:text-brand-red relative group">
+                        Sobre Nosotros
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="index.html#testimonios" class="text-gray-700 font-medium smooth-transition hover:text-brand-red relative group">
+                        Testimonios
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="index.html#contacto" class="text-gray-700 font-medium smooth-transition hover:text-brand-red relative group">
+                        Contacto
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="menu.html" class="text-brand-red font-medium smooth-transition relative group">
+                        Menú
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-brand-red"></span>
+                    </a>
+                </div>
+                
+                <!-- Menú móvil -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button class="mobile-menu-toggle p-2 text-gray-700 hover:text-brand-red smooth-transition">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menú móvil expandible -->
+            <div class="mobile-menu hidden md:hidden pb-4 space-y-2 animate-fadeDown">
+                <a href="index.html#sobre-nosotros" class="block px-4 py-3 text-gray-700 font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-transparent hover:border-brand-red">Sobre Nosotros</a>
+                <a href="index.html#testimonios" class="block px-4 py-3 text-gray-700 font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-transparent hover:border-brand-red">Testimonios</a>
+                <a href="index.html#contacto" class="block px-4 py-3 text-gray-700 font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-transparent hover:border-brand-red">Contacto</a>
+                <a href="menu.html" class="block px-4 py-3 text-brand-red font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-brand-red">Menú</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ===== HERO SECTION - MENÚ ===== -->
+    <section class="relative h-72 md:h-96 flex items-center justify-center overflow-hidden">
+        <!-- Banner background -->
+        <div class="absolute inset-0">
+            <img src="Images/Lugar.png" alt="El Bombazo - Menú" class="w-full h-full object-cover">
+        </div>
+        
+        <!-- Overlay con gradiente -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/70"></div>
+        
+        <!-- Contenido del hero -->
+        <div class="relative z-10 text-center text-white px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-fadeIn">
+                Nuestro Menú
+            </h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto animate-fadeIn animation-delay-200">
+                Descubre los auténticos sabores de Cuba en cada platillo
+            </p>
+        </div>
+    </section>
+    
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Categorías de Menú -->
+        <div class="menu-categories">
+            <!-- Pizza -->
+            <button class="menu-category-btn active" data-category="pizza">
+                <i class="fas fa-pizza-slice"></i>
+                <span>Pizza</span>
+            </button>
+            
+            <!-- Hamburguesas -->
+            <button class="menu-category-btn" data-category="burgers">
+                <i class="fas fa-burger"></i>
+                <span>Burgers</span>
+            </button>
+            
+            <!-- Snacks & Sides -->
+            <button class="menu-category-btn" data-category="snacks">
+                <i class="fas fa-drumstick-bite"></i>
+                <span>Snacks & Sides</span>
+            </button>
+            
+            <!-- Ensaladas -->
+            <button class="menu-category-btn" data-category="salads">
+                <i class="fas fa-bowl-food"></i>
+                <span>Salads</span>
+            </button>
+            
+            <!-- Bebidas -->
+            <button class="menu-category-btn" data-category="drinks">
+                <i class="fas fa-martini-glass-citrus"></i>
+                <span>Drinks</span>
+            </button>
+        </div>
+
+        <!-- ===== SECCIÓN PIZZA ===== -->
+        <div class="menu-category-section active" id="pizza">
+            <div class="category-header">
+                <span class="category-header-icon">
+                    <i class="fas fa-pizza-slice"></i>
+                </span>
+                <h2>Pizza</h2>
+            </div>
+            <div class="size-info">32cm / 48cm</div>
+
+            <div class="menu-grid">
+                <!-- La Rossa -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="La Rossa Pizza" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">La Rossa</h3>
+                        <p class="menu-card-description">Tomato sauce, garlic, basil (no cheese)</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">
+                                <span class="small-price">$15</span> / <span class="small-price">$24</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Margherita -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Margherita Pizza" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Margherita</h3>
+                        <p class="menu-card-description">Tomato sauce, fresh mozzarella, basil, sea salt, California extra virgin olive oil</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">
+                                <span class="small-price">$17</span> / <span class="small-price">$26</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burrata -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Burrata Pizza" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Burrata</h3>
+                        <p class="menu-card-description">Tomato Sauce, burrata, garlic, basil</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">
+                                <span class="small-price">$18</span> / <span class="small-price">$28</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jersey Margherita -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Jersey Margherita Pizza" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Jersey Margherita</h3>
+                        <p class="menu-card-description">Crushed NJ tomatoes, Jersey Girl mozzarella, basil</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">
+                                <span class="small-price">$19</span> / <span class="small-price">$30</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panna -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Panna Pizza" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Panna</h3>
+                        <p class="menu-card-description">Tomato sauce, fresh mozzarella, cream, prosciutto</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">
+                                <span class="small-price">$18</span> / <span class="small-price">$28</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bosco -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Bosco Pizza" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Bosco <span style="font-size: 1rem;">🍄</span></h3>
+                        <p class="menu-card-description">Tomato sauce, fresh mozzarella, porcini mushrooms</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">
+                                <span class="small-price">$17</span> / <span class="small-price">$25</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN BURGERS ===== -->
+        <div class="menu-category-section" id="burgers">
+            <div class="category-header">
+                <span class="category-header-icon">
+                    <i class="fas fa-burger"></i>
+                </span>
+                <h2>Burgers</h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Classic Burger -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Classic Burger" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Classic Burger</h3>
+                        <p class="menu-card-description">Beef patty, lettuce, tomato, onion, pickles, special sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cheese Burger -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Cheese Burger" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Cheese Burger</h3>
+                        <p class="menu-card-description">Beef patty, American cheese, lettuce, tomato, onion, sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$13</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bacon Burger -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Bacon Burger" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Bacon Burger</h3>
+                        <p class="menu-card-description">Beef patty, crispy bacon, cheddar cheese, onion, special sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mushroom Burger -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Mushroom Burger" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Mushroom Burger 🍄</h3>
+                        <p class="menu-card-description">Beef patty, sautéed mushrooms, Swiss cheese, onion, garlic mayo</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Double Burger -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Double Burger" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Double Burger</h3>
+                        <p class="menu-card-description">Two beef patties, double cheese, lettuce, tomato, special sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$16</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BBQ Burger -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="BBQ Burger" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">BBQ Burger</h3>
+                        <p class="menu-card-description">Beef patty, crispy bacon, cheddar, onion rings, BBQ sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN SNACKS & SIDES ===== -->
+        <div class="menu-category-section" id="snacks">
+            <div class="category-header">
+                <span class="category-header-icon">
+                    <i class="fas fa-drumstick-bite"></i>
+                </span>
+                <h2>Snacks & Sides</h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- French Fries -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="French Fries" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">French Fries</h3>
+                        <p class="menu-card-description">Crispy golden fries with sea salt</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Garlic Bread -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Garlic Bread" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Garlic Bread</h3>
+                        <p class="menu-card-description">Toasted bread with garlic butter and herbs</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mozzarella Sticks -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Mozzarella Sticks" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Mozzarella Sticks</h3>
+                        <p class="menu-card-description">6 pieces of fried mozzarella with marinara sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chicken Wings -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Chicken Wings" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Chicken Wings</h3>
+                        <p class="menu-card-description">8 pieces, choice of sauce: BBQ, Buffalo, or Garlic</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onion Rings -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Onion Rings" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Onion Rings</h3>
+                        <p class="menu-card-description">Crispy fried onion rings with special dipping sauce</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$6</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bruschetta -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Bruschetta" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Bruschetta</h3>
+                        <p class="menu-card-description">Toasted bread with tomato, garlic, basil, and olive oil</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN SALADS ===== -->
+        <div class="menu-category-section" id="salads">
+            <div class="category-header">
+                <span class="category-header-icon">
+                    <i class="fas fa-bowl-food"></i>
+                </span>
+                <h2>Salads</h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Garden Salad -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Garden Salad" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Garden Salad</h3>
+                        <p class="menu-card-description">Mixed greens, tomato, cucumber, carrots, house vinaigrette</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caesar Salad -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Caesar Salad" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Caesar Salad</h3>
+                        <p class="menu-card-description">Romaine lettuce, croutons, parmesan cheese, Caesar dressing</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$11</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caprese Salad -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Caprese Salad" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Caprese Salad</h3>
+                        <p class="menu-card-description">Tomato, fresh mozzarella, basil, olive oil, balsamic vinegar</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grilled Chicken Salad -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Grilled Chicken Salad" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Grilled Chicken Salad</h3>
+                        <p class="menu-card-description">Mixed greens, grilled chicken breast, vegetables, ranch dressing</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Greek Salad -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Greek Salad" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Greek Salad</h3>
+                        <p class="menu-card-description">Tomato, cucumber, olives, feta cheese, onion, olive oil dressing</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spinach Salad -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Spinach Salad" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Spinach Salad</h3>
+                        <p class="menu-card-description">Fresh spinach, bacon, mushrooms, egg, warm bacon dressing</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$11</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN DRINKS ===== -->
+        <div class="menu-category-section" id="drinks">
+            <div class="category-header">
+                <span class="category-header-icon">
+                    <i class="fas fa-martini-glass-citrus"></i>
+                </span>
+                <h2>Drinks</h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Coca Cola -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Coca Cola" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Coca Cola</h3>
+                        <p class="menu-card-description">Cold refreshing cola drink</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$2.50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lemonade -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Lemonade" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Lemonade</h3>
+                        <p class="menu-card-description">Fresh homemade lemonade with ice</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iced Tea -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Iced Tea" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Iced Tea</h3>
+                        <p class="menu-card-description">Chilled brewed iced tea, unsweetened or sweet</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$2.75</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fresh Juice 🍊 -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Fresh Juice" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Fresh Juice 🍊</h3>
+                        <p class="menu-card-description">Orange, apple, or pineapple juice, freshly squeezed</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mojito -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Mojito" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Mojito</h3>
+                        <p class="menu-card-description">Rum, mint, lime, sugar, soda water</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daiquiri -->
+                <div class="menu-card">
+                    <img src="Images/Lugar.png" alt="Daiquiri" class="menu-card-image">
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Daiquiri</h3>
+                        <p class="menu-card-description">Rum, fresh lime juice, simple syrup, choice of fruit</p>
+                        <div class="menu-card-price">
+                            <span class="menu-card-price-values">$8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-gray-900 text-white relative overflow-hidden">
+        <!-- Elementos decorativos -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-red via-brand-yellow to-brand-blue"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+            <div class="grid md:grid-cols-3 gap-12 md:gap-8 mb-10">
+                <!-- Logo y nombre -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center gap-4 mb-6 justify-center md:justify-start">
+                        <img src="Logos y Banners/logo.png" alt="El Bombazo Logo" class="h-12 w-auto">
+                        <div>
+                            <span class="font-bold text-xl block">El Bombazo</span>
+                            <span class="text-brand-yellow text-sm">Cuban Food</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 text-sm max-w-xs mx-auto md:mx-0 text-center md:text-left">
+                        Auténtico sabor cubano en el corazón de Las Vegas, ofreciendo una experiencia culinaria única desde 2015.
+                    </p>
+                </div>
+                
+                <!-- Enlaces rápidos -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-semibold mb-6 text-white relative inline-block">
+                        Enlaces Rápidos
+                        <span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-red"></span>
+                    </h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="index.html#sobre-nosotros" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Sobre Nosotros</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="index.html#testimonios" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Testimonios</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="index.html#contacto" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Contacto</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="menu.html" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Menú</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="TermsOfUse.pdf" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Términos y Condiciones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="ConsumerPrivacyPolicy.pdf" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Política de Privacidad</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Redes sociales -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-semibold mb-6 text-white relative inline-block">
+                        Mantente Conectado
+                        <span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-red"></span>
+                    </h4>
+                    <p class="text-gray-400 mb-6 text-sm">Síguenos en redes sociales para estar al tanto de nuestras novedades y ofertas especiales.</p>
+                    <div class="flex gap-5 justify-center md:justify-start">
+                        <a href="https://www.instagram.com/el_bombazo_cuban_food/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-red smooth-transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-red smooth-transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-red smooth-transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-center text-gray-400 text-sm">
+                    © 2025 El Bombazo Cuban Food. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="Script/scripts.js"></script>
+</body>
+</html>

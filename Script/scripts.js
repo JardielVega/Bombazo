@@ -175,4 +175,76 @@
                 document.body.style.overflow = '';
             });
         }
+        
+        // ===== SLIDER SOBRE NOSOTROS (basado en ejemplo) =====
+        let currentSlideAbout = 0;
+        const slidesAbout = document.querySelectorAll(".slide-item");
+        const dotsAbout = document.querySelectorAll(".dot-about");
+        const slidesContainerAbout = document.querySelector(".slides-about");
+        
+        function showSobreNosotrosSlide(index) {
+            if (index < 0) index = slidesAbout.length - 1;
+            if (index >= slidesAbout.length) index = 0;
+            currentSlideAbout = index;
+            
+            // Mover slides con transform translateX
+            if (slidesContainerAbout) {
+                slidesContainerAbout.style.transform = `translateX(-${currentSlideAbout * 100}%)`;
+            }
+            
+            // Actualizar indicadores
+            dotsAbout.forEach((dot) => dot.classList.remove("active"));
+            if (dotsAbout[currentSlideAbout]) {
+                dotsAbout[currentSlideAbout].classList.add("active");
+            }
+        }
+        
+        // Autoplay cada 4 segundos
+        let autoplayIntervalAbout = setInterval(() => {
+            showSobreNosotrosSlide(currentSlideAbout + 1);
+        }, 4000);
+        
+        // Reanudar autoplay al hacer clic en dots
+        dotsAbout.forEach((dot, idx) => {
+            dot.addEventListener("click", () => {
+                clearInterval(autoplayIntervalAbout);
+                showSobreNosotrosSlide(idx);
+                autoplayIntervalAbout = setInterval(() => {
+                    showSobreNosotrosSlide(currentSlideAbout + 1);
+                }, 4000);
+            });
+        });
+
+        // ===== FUNCIONALIDAD DEL MENÚ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.menu-category-btn');
+            const categorySections = document.querySelectorAll('.menu-category-section');
+
+            if (categoryButtons.length > 0) {
+                categoryButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const category = this.getAttribute('data-category');
+                        
+                        // Remover clase active de todos los botones
+                        categoryButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        
+                        // Remover clase active de todas las secciones
+                        categorySections.forEach(section => {
+                            section.classList.remove('active');
+                        });
+                        
+                        // Agregar clase active al botón clickeado
+                        this.classList.add('active');
+                        
+                        // Mostrar la sección correspondiente
+                        const activeSection = document.getElementById(category);
+                        if (activeSection) {
+                            activeSection.classList.add('active');
+                        }
+                    });
+                });
+            }
+        });
     

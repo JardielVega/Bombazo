@@ -128,16 +128,38 @@
     <!-- ===== SOBRE NOSOTROS ===== -->
     <section id="sobre-nosotros" class="py-16 sm:py-20 lg:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Encabezado con animación al scroll -->
-            <div class="text-center mb-12 sm:mb-16">
-                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-                    Sobre <span class="text-brand-red">Nosotros</span>
-                </h2>
-                <div class="w-24 h-1.5 bg-brand-red mx-auto rounded-full"></div>
+            
+            <!-- SLIDER CONTAINER (como en el ejemplo) -->
+            <div class="slider-about relative w-11/12 mx-auto h-80 sm:h-96 md:h-[450px] rounded-3xl overflow-hidden bg-white">
+                
+                <!-- SLIDES (contenedor de imágenes con flexbox) -->
+                <div class="slides-about flex w-full h-full transition-transform duration-600">
+                    <img src="Images/Comida.png" alt="Comida" class="slide-item w-full h-full object-cover flex-shrink-0">
+                    <img src="Images/Burger.png" alt="Bistec" class="slide-item w-full h-full object-cover flex-shrink-0">
+                    <img src="Images/Pizza.png" alt="Pizza" class="slide-item w-full h-full object-cover flex-shrink-0">
+                    <img src="Images/Croquetas.png" alt="Croquetas" class="slide-item w-full h-full object-cover flex-shrink-0">
+                </div>
+                
+                <!-- CAJA BLANCA EN LA PARTE INFERIOR (como bottom-center) -->
+                <div class="bottom-center-about absolute bottom-0 left-1/2 transform -translate-x-1/2 w-3/4 md:w-3/5 bg-white p-6 sm:p-8 text-center rounded-t-3xl z-10">
+                    <!-- Pseudo-elementos para esquinas suaves (se definen en CSS) -->
+                    
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+                        Sobre <span class="text-brand-red">Nosotros</span>
+                    </h2>
+                    
+                    <!-- Indicadores del slider -->
+                    <div class="flex justify-center gap-3">
+                        <span class="dot-about w-2.5 h-2.5 bg-gray-400 rounded-full cursor-pointer transition-all" onclick="showSobreNosotrosSlide(0)"></span>
+                        <span class="dot-about w-2.5 h-2.5 bg-gray-400 rounded-full cursor-pointer transition-all" onclick="showSobreNosotrosSlide(1)"></span>
+                        <span class="dot-about w-2.5 h-2.5 bg-gray-400 rounded-full cursor-pointer transition-all" onclick="showSobreNosotrosSlide(2)"></span>
+                        <span class="dot-about w-2.5 h-2.5 bg-gray-400 rounded-full cursor-pointer transition-all" onclick="showSobreNosotrosSlide(3)"></span>
+                    </div>
+                </div>
             </div>
             
-            <!-- Contenido -->
-            <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <!-- CONTENIDO: Texto y Etiquetas (Debajo del slider) -->
+            <div class="space-y-6 mt-12 sm:mt-16">
                 <!-- Texto -->
                 <div class="space-y-6 text-justify">
                     <p class="text-lg text-gray-700 leading-relaxed">
@@ -149,39 +171,23 @@
                     <p class="text-lg text-gray-700 leading-relaxed">
                         Nuestro espacio moderno y acogedor es el lugar perfecto para compartir momentos especiales con familiares y amigos, disfrutando de música, buena vibra y la mejor comida cubana de la ciudad.
                     </p>
-                    <div class="pt-4">
-                        <div class="flex flex-wrap gap-4">
-                            <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
-                                <i class="fas fa-check-circle text-brand-red"></i>
-                                <span class="font-medium">Ingredientes frescos</span>
-                            </div>
-                            <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
-                                <i class="fas fa-check-circle text-brand-red"></i>
-                                <span class="font-medium">Recetas auténticas</span>
-                            </div>
-                            <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
-                                <i class="fas fa-check-circle text-brand-red"></i>
-                                <span class="font-medium">Ambiente familiar</span>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 
-                <!-- Carrusel de fotos con sombra elegante -->
-                <div class="carousel-container shadow-2xl rounded-2xl overflow-hidden relative" style="box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.3), 0 0 60px -15px rgba(229, 57, 53, 0.2);">
-                    <div class="w-full aspect-square sm:aspect-video lg:aspect-square carousel-wrapper">
-                        <img src="Images/Comida.png" alt="Plato 1" class="carousel-slide active w-full h-full">
-                        <img src="Images/Bistec.jpg" alt="Plato 2" class="carousel-slide w-full h-full">
-                        <img src="Images/Pizza.jpg" alt="Plato 3" class="carousel-slide w-full h-full">
-                        <img src="Images/Croquetas.png" alt="Plato 4" class="carousel-slide w-full h-full">
-                    </div>
-                    
-                    <!-- Indicadores del carrusel -->
-                    <div class="carousel-indicators">
-                        <span class="carousel-indicator active" onclick="carouselGoTo(0)"></span>
-                        <span class="carousel-indicator" onclick="carouselGoTo(1)"></span>
-                        <span class="carousel-indicator" onclick="carouselGoTo(2)"></span>
-                        <span class="carousel-indicator" onclick="carouselGoTo(3)"></span>
+                <!-- Etiquetas con ingredientes -->
+                <div class="pt-4 flex justify-center">
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
+                            <i class="fas fa-check-circle text-brand-red"></i>
+                            <span class="font-medium">Ingredientes frescos</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
+                            <i class="fas fa-check-circle text-brand-red"></i>
+                            <span class="font-medium">Recetas auténticas</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
+                            <i class="fas fa-check-circle text-brand-red"></i>
+                            <span class="font-medium">Ambiente familiar</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -564,7 +570,7 @@
                 </div>
             </div>
             
-            <!-- Línea divisora -->
+            
             <div class="border-t border-gray-800 pt-8">
                 <p class="text-center text-gray-400 text-sm">
                     © 2025 El Bombazo Cuban Food. Todos los derechos reservados.
