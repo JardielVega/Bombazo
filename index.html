@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Bombazo - Cuban Food | Auténtico Sabor Cubano en Las Vegas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logos y Banners/logo.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#E53935',
+                        'brand-yellow': '#FFC107',
+                        'brand-blue': '#1976D2'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts - Poppins e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="Styles/styles.css">
+</head>
+<body class="bg-gray-50">
+    
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo a la izquierda -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="document.querySelector('.hero').scrollIntoView({behavior: 'smooth'})">
+                    <img src="Logos y Banners/banne2.png" alt="El Bombazo Logo" class="h-20 w-auto hover:opacity-80 smooth-transition">
+                    
+                </div>
+                
+                <!-- Menú a la derecha -->
+                <div class="hidden md:flex gap-8 items-center">
+                    <a href="#sobre-nosotros" class="text-gray-700 font-medium smooth-transition hover:text-brand-red relative group">
+                        Sobre Nosotros
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonios" class="text-gray-700 font-medium smooth-transition hover:text-brand-red relative group">
+                        Testimonios
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contacto" class="text-gray-700 font-medium smooth-transition hover:text-brand-red relative group">
+                        Contacto
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <!-- Menú móvil -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button class="mobile-menu-toggle p-2 text-gray-700 hover:text-brand-red smooth-transition">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menú móvil expandible -->
+            <div class="mobile-menu hidden md:hidden pb-4 space-y-2 animate-fadeDown">
+                <a href="#sobre-nosotros" class="block px-4 py-3 text-gray-700 font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-transparent hover:border-brand-red">Sobre Nosotros</a>
+                <a href="#testimonios" class="block px-4 py-3 text-gray-700 font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-transparent hover:border-brand-red">Testimonios</a>
+                <a href="#contacto" class="block px-4 py-3 text-gray-700 font-medium smooth-transition hover:text-brand-red hover:bg-gray-50 rounded-md border-l-4 border-transparent hover:border-brand-red">Contacto</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Banner background con efecto parallax -->
+        <div class="hero-carousel absolute inset-0">
+            <img src="Images/Lugar.png" alt="El Bombazo - Lugar" class="carousel-slide active w-full h-full object-cover">
+            <img src="Images/Frente.png" alt="El Bombazo - Frente" class="carousel-slide w-full h-full object-cover">
+            <img src="Images/el-bombazo-cuban-food-vljg65rb-food2.jpg" alt="El Bombazo - Comida" class="carousel-slide w-full h-full object-cover">
+        </div>
+        
+        <!-- Overlay con gradiente mejorado -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/70"></div>
+        
+        <!-- Contenido del hero -->
+        <div class="relative z-10 text-center text-white px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-fadeIn">
+                Descubre Cuba
+                <br class="hidden sm:inline">
+                <span class="text-brand-yellow">en Las Vegas</span>
+            </h1>
+            <p class="text-xl sm:text-2xl mb-12 font-light animate-fadeIn animation-delay-300">
+                Auténtico sabor cubano en el corazón de Las Vegas
+            </p>
+            
+            <!-- Botones CTA -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fadeIn animation-delay-500">
+                <button class="btn-primary w-full sm:w-auto flex items-center justify-center gap-2" onclick="window.location.href='menu.html'">
+                    <i class="fas fa-utensils"></i>Ver Menú
+                </button>
+                <button class="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-calendar"></i>Reservar
+                </button>
+            </div>
+        </div>
+        
+        <!-- Flecha indicadora de scroll -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#sobre-nosotros" class="text-white opacity-80 hover:opacity-100 smooth-transition">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ===== SOBRE NOSOTROS ===== -->
+    <section id="sobre-nosotros" class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado con animación al scroll -->
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                    Sobre <span class="text-brand-red">Nosotros</span>
+                </h2>
+                <div class="w-24 h-1.5 bg-brand-red mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Contenido -->
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Texto -->
+                <div class="space-y-6 text-justify">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        En <span class="text-brand-red font-semibold">El Bombazo</span>, traemos la auténtica tradición culinaria cubana a Las Vegas. Con más de una década de experiencia, nuestro equipo está comprometido a ofrecer platos excepcionales que transportan tu paladar directamente a Cuba.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Cada ingrediente es seleccionado con cuidado, cada receta es preparada con pasión, y cada plato llega a tu mesa con el sabor y el amor que mereces. No es solo comida, es una experiencia.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Nuestro espacio moderno y acogedor es el lugar perfecto para compartir momentos especiales con familiares y amigos, disfrutando de música, buena vibra y la mejor comida cubana de la ciudad.
+                    </p>
+                    <div class="pt-4">
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
+                                <i class="fas fa-check-circle text-brand-red"></i>
+                                <span class="font-medium">Ingredientes frescos</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
+                                <i class="fas fa-check-circle text-brand-red"></i>
+                                <span class="font-medium">Recetas auténticas</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full">
+                                <i class="fas fa-check-circle text-brand-red"></i>
+                                <span class="font-medium">Ambiente familiar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carrusel de fotos con sombra elegante -->
+                <div class="carousel-container shadow-2xl rounded-2xl overflow-hidden relative" style="box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.3), 0 0 60px -15px rgba(229, 57, 53, 0.2);">
+                    <div class="w-full aspect-square sm:aspect-video lg:aspect-square carousel-wrapper">
+                        <img src="Images/Comida.png" alt="Plato 1" class="carousel-slide active w-full h-full">
+                        <img src="Images/Bistec.jpg" alt="Plato 2" class="carousel-slide w-full h-full">
+                        <img src="Images/Pizza.jpg" alt="Plato 3" class="carousel-slide w-full h-full">
+                        <img src="Images/Croquetas.png" alt="Plato 4" class="carousel-slide w-full h-full">
+                    </div>
+                    
+                    <!-- Indicadores del carrusel -->
+                    <div class="carousel-indicators">
+                        <span class="carousel-indicator active" onclick="carouselGoTo(0)"></span>
+                        <span class="carousel-indicator" onclick="carouselGoTo(1)"></span>
+                        <span class="carousel-indicator" onclick="carouselGoTo(2)"></span>
+                        <span class="carousel-indicator" onclick="carouselGoTo(3)"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== TESTIMONIOS ===== -->
+    <section id="testimonios" class="py-16 sm:py-20 lg:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado -->
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                    Lo que dicen nuestros <span class="text-brand-red">Clientes</span>
+                </h2>
+                <div class="w-24 h-1.5 bg-brand-red mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Tarjetas de testimonios -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Testimonio 1 -->
+                <div class="testimonial-card rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100 relative overflow-hidden">
+                    <!-- Decoración de fondo -->
+                    <div class="absolute -top-6 -right-6 w-20 h-20 bg-brand-red opacity-10 rounded-full"></div>
+                    
+                    <div class="testimonial-content">
+                        <div class="flex items-center mb-6">
+                            <div class="flex gap-1 text-brand-yellow">
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-justify mb-8 leading-relaxed italic">
+                            "Descomunal ese Bistec de Res encebollado, ese congrí y su yuca con sus chicharrones... pero la Riquera de esa Pizza partió el bate y el botó del parque."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="Images/Testimonio1.png" alt="Manuel Bastorbras" class="w-16 h-16 rounded-full object-cover border-4 border-brand-red">
+                            <div>
+                                <p class="font-semibold text-gray-900">Manuel Bastorbras</p>
+                                <p class="text-sm text-gray-600">Cliente Regular</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 2 -->
+                <div class="testimonial-card rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100 relative overflow-hidden">
+                    <!-- Decoración de fondo -->
+                    <div class="absolute -top-6 -right-6 w-20 h-20 bg-brand-yellow opacity-10 rounded-full"></div>
+                    
+                    <div class="testimonial-content">
+                        <div class="flex items-center mb-6">
+                            <div class="flex gap-1 text-brand-yellow">
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-justify mb-8 leading-relaxed italic">
+                            "Best Cuban pizza in town, delicious cuban sandwiches, paella and oxtail. Amazing service and great music!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="Images/Testimonio2.png" alt="Jannette Galindo" class="w-16 h-16 rounded-full object-cover border-4 border-brand-yellow">
+                            <div>
+                                <p class="font-semibold text-gray-900">Jannette Galindo</p>
+                                <p class="text-sm text-gray-600">Cliente Verificado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 3 -->
+                <div class="testimonial-card rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100 relative overflow-hidden">
+                    <!-- Decoración de fondo -->
+                    <div class="absolute -top-6 -right-6 w-20 h-20 bg-brand-blue opacity-10 rounded-full"></div>
+                    
+                    <div class="testimonial-content">
+                        <div class="flex items-center mb-6">
+                            <div class="flex gap-1 text-brand-yellow">
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                                <i class="fas fa-star testimonial-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-justify mb-8 leading-relaxed italic">
+                            "Me encantó el lugar, super tranquilo, la música super bonita y en buen volumen, todo riquísimo, la dependienta super buen trato."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="Images/Testimonio3.png" alt="Flavia Suárez Téllez" class="w-16 h-16 rounded-full object-cover border-4 border-brand-blue">
+                            <div>
+                                <p class="font-semibold text-gray-900">Flavia Suárez Téllez</p>
+                                <p class="text-sm text-gray-600">Cliente Satisfecha</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden">
+        <!-- Elementos decorativos de fondo -->
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand-yellow opacity-5"></div>
+        <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-brand-red opacity-5"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Encabezado -->
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                    <span class="text-brand-red">Reserva</span> tu Mesa
+                </h2>
+                <div class="w-24 h-1.5 bg-brand-red mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Grid 2 columnas -->
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Información de contacto -->
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Contacto</h3>
+                    
+                    <!-- Tarjeta de información -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <!-- Ubicación -->
+                        <div class="flex gap-5 items-start mb-8">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-brand-red text-xl"></i>
+                            </div>
+                            <div class="text-justify">
+                                <p class="font-semibold text-gray-900 mb-2">Ubicación</p>
+                                <p class="text-gray-700">4934 E Tropicana Ave, Las Vegas, NV 89121</p>
+                                <a href="https://maps.google.com/?q=4934+E+Tropicana+Ave,+Las+Vegas,+NV+89121" target="_blank" class="inline-flex items-center gap-1 text-brand-red mt-2 hover:underline smooth-transition">
+                                    <span>Ver en mapa</span>
+                                    <i class="fas fa-external-link-alt text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Teléfono -->
+                        <div class="flex gap-5 items-start mb-8">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
+                                <i class="fas fa-phone text-brand-red text-xl"></i>
+                            </div>
+                            <div class="text-justify">
+                                <p class="font-semibold text-gray-900 mb-2">Teléfono</p>
+                                <a href="tel:+17028610029" class="text-gray-700 hover:text-brand-red smooth-transition flex items-center gap-2">
+                                    +1 702 861 0029
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Horario -->
+                        <div class="flex gap-5 items-start mb-8">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
+                                <i class="fas fa-clock text-brand-red text-xl"></i>
+                            </div>
+                            <div class="text-justify">
+                                <p class="font-semibold text-gray-900 mb-2">Horario</p>
+                                <p class="text-gray-700 font-medium">Domingo a Sábado</p>
+                                <p class="text-gray-700">11:00 am a 9:00 pm</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Redes Sociales -->
+                        <div class="flex gap-5 items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
+                                <i class="fas fa-share-alt text-brand-red text-xl"></i>
+                            </div>
+                            <div class="text-justify">
+                                <p class="font-semibold text-gray-900 mb-3">Síguenos</p>
+                                <div class="flex gap-5">
+                                    <a href="https://www.instagram.com/el_bombazo_cuban_food/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red hover:bg-brand-red hover:text-white smooth-transition">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red hover:bg-brand-red hover:text-white smooth-transition">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red hover:bg-brand-red hover:text-white smooth-transition">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario de contacto -->
+                <div>
+                    <form id="contact-form" class="space-y-5 bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Haz tu reserva</h3>
+                        
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Nombre -->
+                            <div>
+                                <label for="nombre" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    <input type="text" id="nombre" name="nombre" required class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg smooth-transition focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent bg-white text-gray-900">
+                                </div>
+                            </div>
+                            
+                            <!-- Correo -->
+                            <div>
+                                <label for="correo" class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="correo" name="correo" required class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg smooth-transition focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent bg-white text-gray-900">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="telefono" class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                        <i class="fas fa-phone"></i>
+                                    </span>
+                                    <input type="tel" id="telefono" name="telefono" required class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg smooth-transition focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent bg-white text-gray-900">
+                                </div>
+                            </div>
+                            
+                            <!-- Cantidad de personas -->
+                            <div>
+                                <label for="personas" class="block text-sm font-medium text-gray-700 mb-2">Personas</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                        <i class="fas fa-users"></i>
+                                    </span>
+                                    <select id="personas" name="personas" required class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg smooth-transition focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent appearance-none bg-white text-gray-900">
+                                        <option value="">Seleccionar...</option>
+                                        <option value="1">1 persona</option>
+                                        <option value="2">2 personas</option>
+                                        <option value="3">3 personas</option>
+                                        <option value="4">4 personas</option>
+                                        <option value="5">5 personas</option>
+                                        <option value="6">6 personas</option>
+                                        <option value="7">7 personas</option>
+                                        <option value="8">8 personas</option>
+                                        <option value="9">9 o más personas</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Horario deseado -->
+                        <div>
+                            <label for="horario" class="block text-sm font-medium text-gray-700 mb-2">Horario Deseado</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                    <i class="fas fa-clock"></i>
+                                </span>
+                                <input type="time" id="horario" name="horario" min="11:00" max="21:00" required class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg smooth-transition focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent bg-white text-gray-900">
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1">Horario disponible: 11:00 am a 9:00 pm</p>
+                        </div>
+                        
+                        <!-- Mensaje -->
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <div class="relative">
+                                <textarea id="mensaje" name="mensaje" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-lg smooth-transition focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent resize-none bg-white text-gray-900" placeholder="Información adicional para tu reserva..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Política de privacidad -->
+                        <div class="flex items-start gap-2">
+                            <input type="checkbox" id="politica" name="politica" required class="mt-1">
+                            <label for="politica" class="text-sm text-gray-500">
+                                He leído y acepto la <a href="ConsumerPrivacyPolicy.pdf" target="_blank" rel="noopener noreferrer" class="text-brand-red hover:underline">política de privacidad</a>
+                            </label>
+                        </div>
+                        
+                        <!-- Botón Enviar -->
+                        <button type="submit" class="btn-primary w-full py-4">
+                            <span class="flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Reservar Ahora</span>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-gray-900 text-white relative overflow-hidden">
+        <!-- Elementos decorativos -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-red via-brand-yellow to-brand-blue"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+            <div class="grid md:grid-cols-3 gap-12 md:gap-8 mb-10">
+                <!-- Logo y nombre -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center gap-4 mb-6 justify-center md:justify-start">
+                        <img src="Logos y Banners/logo.png" alt="El Bombazo Logo" class="h-12 w-auto">
+                        <div>
+                            <span class="font-bold text-xl block">El Bombazo</span>
+                            <span class="text-brand-yellow text-sm">Cuban Food</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 text-sm max-w-xs mx-auto md:mx-0 text-center md:text-left">
+                        Auténtico sabor cubano en el corazón de Las Vegas, ofreciendo una experiencia culinaria única desde 2015.
+                    </p>
+                </div>
+                
+                <!-- Enlaces rápidos -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-semibold mb-6 text-white relative inline-block">
+                        Enlaces Rápidos
+                        <span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-red"></span>
+                    </h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#sobre-nosotros" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Sobre Nosotros</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#testimonios" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Testimonios</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contacto" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Contacto</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="TermsOfUse.pdf" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Términos y Condiciones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="ConsumerPrivacyPolicy.pdf" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white smooth-transition flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-angle-right text-xs text-brand-red"></i>
+                                <span>Política de Privacidad</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Redes sociales -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-semibold mb-6 text-white relative inline-block">
+                        Mantente Conectado
+                        <span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-red"></span>
+                    </h4>
+                    <p class="text-gray-400 mb-6 text-sm">Síguenos en redes sociales para estar al tanto de nuestras novedades y ofertas especiales.</p>
+                    <div class="flex gap-5 justify-center md:justify-start">
+                        <a href="https://www.instagram.com/el_bombazo_cuban_food/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-red smooth-transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-red smooth-transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-brand-red smooth-transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Línea divisora -->
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-center text-gray-400 text-sm">
+                    © 2025 El Bombazo Cuban Food. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="Script/scripts.js"></script>
+</body>
+</html>
